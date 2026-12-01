@@ -77,10 +77,10 @@ export function MotionEnhancements() {
             return;
           const animation = entry.target.animate(
             [
-              { opacity: 0.7, transform: "translateY(10px)" },
+              { opacity: 0.75, transform: "translateY(18px)" },
               { opacity: 1, transform: "translateY(0)" },
             ],
-            { duration: 500, easing: "cubic-bezier(.22,1,.36,1)" },
+            { duration: 700, easing: "cubic-bezier(.22,1,.36,1)" },
           );
           animations.add(animation);
           animation.finished.then(
@@ -89,7 +89,7 @@ export function MotionEnhancements() {
           );
         });
       },
-      { rootMargin: "0px 0px -20px 0px" },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.14 },
     );
     document
       .querySelectorAll("[data-reveal]")

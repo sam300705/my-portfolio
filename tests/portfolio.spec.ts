@@ -32,7 +32,9 @@ for (const width of widths) {
       "Data Science Job Simulation",
     ]);
     await page.locator(".archive summary").click();
-    await expect(page.locator(".archive-list a")).toHaveCount(8);
+    await expect(page.locator(".archive-list a")).toHaveCount(
+      workbench.length - 2,
+    );
     for (const item of workbench)
       await expect(
         page.getByRole("heading", { name: item.name, exact: true }),
@@ -206,7 +208,9 @@ test("content, links, and navigation survive without JavaScript", async ({
       .getByRole("link", { name: "Work", exact: true }),
   ).toBeVisible();
   await page.locator(".archive summary").click();
-  await expect(page.locator(".archive-list a")).toHaveCount(8);
+  await expect(page.locator(".archive-list a")).toHaveCount(
+    workbench.length - 2,
+  );
   await expect(page.locator("#certifications article")).toHaveCount(7);
   await expect(
     page.getByRole("button", { name: "Reduce motion" }),
@@ -450,9 +454,9 @@ test("phones keep native scrolling and readable final figures", async ({
   );
   await expect(page.locator("[data-hero-canvas] canvas")).toHaveCount(0);
   expect(await page.locator("[data-count]").allTextContents()).toEqual([
-    "03",
-    "13",
-    "07",
+    String(projects.length).padStart(2, "0"),
+    String(projects.length + workbench.length).padStart(2, "0"),
+    String(certificates.length).padStart(2, "0"),
   ]);
   await page.getByRole("button", { name: "Open navigation" }).tap();
   await page

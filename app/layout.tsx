@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
 };
 export const viewport: Viewport = {
-  themeColor: "#141a17",
+  themeColor: "#101b17",
   width: "device-width",
   initialScale: 1,
 };

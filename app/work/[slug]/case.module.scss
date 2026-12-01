@@ -418,3 +418,33 @@
     font-size: 9px;
   }
 }
+
+.repositoryExample {
+  margin: 32px 0 0;
+
+  img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+
+  figcaption {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  a {
+    color: var(--sage);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  svg {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    vertical-align: middle;
+  }
+}

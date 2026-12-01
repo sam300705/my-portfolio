@@ -64,8 +64,8 @@ export default function Home() {
               </span>
             </h1>
             <p className={styles.heroIntro}>
-              I’m Sambhav, a CSIT student building useful web applications — and
-              learning to make each decision more considered.
+              I’m Sambhav, a computer science student building accessible web
+              apps, developer tools, and practical software prototypes.
             </p>
             <div className={styles.heroActions}>
               <a className="button" href="#work">
@@ -85,24 +85,12 @@ export default function Home() {
                 <i />
                 Open to internships
               </span>
-              <span>
-                Greater Noida, India <span aria-hidden="true">·</span> Class of
-                2027
-              </span>
+              <span>CSIT · Class of 2027</span>
             </div>
           </div>
           <div className={styles.portrait}>
             <HeroCanvas />
-            <div className={styles.portraitIndex} aria-hidden="true">
-              <span>FIG. 01</span>
-              <span>THE HUMAN IN THE LOOP</span>
-              <span>+</span>
-            </div>
             <div className={styles.portraitFrame}>
-              <span className={styles.photoNote}>
-                A LITTLE CODE.
-                <br />A LOT OF CURIOSITY.
-              </span>
               <Image
                 src="/assets/kumar-sambhav-hero.webp"
                 width={1263}
@@ -116,18 +104,15 @@ export default function Home() {
               />
             </div>
             <div className={styles.photoCaption}>
-              <span>THE PERSON BEHIND THE PROJECTS</span>
-              <span>01 / 01</span>
+              <span>Kumar Sambhav</span>
+              <span>Greater Noida, India</span>
             </div>
           </div>
         </section>
         <div className={`shell ${styles.indexLine}`}>
-          <span className="mono">SOFTWARE WITH INTENT.</span>
-          <p>
-            Curiosity is the starting point.
-            <br />
-            Working software is the conversation.
-          </p>
+          <a className={styles.workJump} href="#work">
+            Selected projects <Arrow down />
+          </a>
           <div>
             <a href={identity.github} target="_blank" rel="noopener noreferrer">
               GitHub <Arrow />
@@ -148,25 +133,17 @@ export default function Home() {
           aria-labelledby="work-heading"
         >
           <div className="shell">
-            <SectionLabel number="01" aside="THREE PUBLIC PROJECTS">
-              THE WORK
-            </SectionLabel>
-            <div className={styles.workHeading}>
+            <div className={styles.workHeading} data-reveal>
               <h2 id="work-heading">
-                Different questions.
-                <br />
-                <em>The same care.</em>
+                Selected <em>work.</em>
               </h2>
               <p>
-                Three ways of thinking through a problem.
-                <br />
-                The implementation, the trade-offs,
-                <br />
-                and the parts still worth improving.
+                Three GitHub projects with case studies, working examples, and
+                links to the source.
               </p>
             </div>
-            <article className={styles.agent} data-reveal>
-              <div className={styles.projectText}>
+            <article className={styles.agent}>
+              <div className={styles.projectText} data-reveal>
                 <p className="eyebrow">01 / SECURITY &amp; DEVELOPER TOOLING</p>
                 <h3>{agent.name}</h3>
                 <p className={styles.projectHeadline}>{agent.title}</p>
@@ -189,27 +166,40 @@ export default function Home() {
                   Public control-plane demo · Not production telemetry
                 </span>
               </div>
-              <Architecture />
+              <div data-reveal>
+                <Architecture />
+              </div>
             </article>
-            <article className={styles.youth} data-reveal>
-              <div className={styles.youthVisual}>
+            <article className={styles.youth}>
+              <div className={styles.youthVisual} data-reveal>
                 <div className={styles.browserBar}>
                   <span aria-hidden="true">● ● ●</span>
                   <span>SECONDYOUTH / LOCAL DEMO</span>
                   <span aria-hidden="true">+</span>
                 </div>
-                <Image
-                  src="/assets/projects/secondyouth-desktop.png"
-                  width={1200}
-                  height={800}
-                  alt="Actual SecondYouth home screen with large medicine, contact, and safety controls, using synthetic demo details"
-                  sizes="(max-width: 800px) 90vw, 650px"
-                />
+                <div className={styles.productShots}>
+                  <Image
+                    className={styles.desktopShot}
+                    src="/assets/projects/secondyouth-desktop.png"
+                    width={1200}
+                    height={800}
+                    alt="Actual SecondYouth home screen with large medicine, contact, and safety controls, using synthetic demo details"
+                    sizes="(max-width: 800px) 90vw, 650px"
+                  />
+                  <Image
+                    className={styles.mobileShot}
+                    src="/assets/projects/secondyouth-mobile.png"
+                    width={390}
+                    height={844}
+                    alt="SecondYouth mobile home screen"
+                    sizes="(max-width: 800px) 23vw, 150px"
+                  />
+                </div>
                 <span className={styles.captureCaption}>
-                  Actual application capture · Synthetic demo data
+                  Desktop and mobile application captures · Demo data
                 </span>
               </div>
-              <div className={styles.projectText}>
+              <div className={styles.projectText} data-reveal>
                 <p className="eyebrow">02 / ACCESSIBLE WEB APPLICATION</p>
                 <h3>{youth.name}</h3>
                 <p className={styles.projectHeadline}>{youth.title}</p>
@@ -217,16 +207,24 @@ export default function Home() {
                 <Tags items={["React", "Offline first", "Browser APIs"]} />
                 <div className={styles.projectLinks}>
                   <Link href="/work/secondyouth" className="text-link">
-                    The product &amp; the boundaries <Arrow />
+                    Read case study <Arrow />
                   </Link>
+                  <a
+                    className="text-link"
+                    href={youth.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Repository <Arrow />
+                  </a>
                 </div>
                 <span className={styles.projectStatus}>
                   A portfolio demo, not a medical device
                 </span>
               </div>
             </article>
-            <article className={styles.imgflow} data-reveal>
-              <div className={styles.projectText}>
+            <article className={styles.imgflow}>
+              <div className={styles.projectText} data-reveal>
                 <p className="eyebrow">03 / CLI &amp; IMAGE WORKFLOWS</p>
                 <h3>{imgflow.name}</h3>
                 <p className={styles.projectHeadline}>{imgflow.title}</p>
@@ -240,14 +238,26 @@ export default function Home() {
                     imgflow convert input.png - -t everforest &gt; output.png
                   </code>
                 </div>
-                <Link href="/work/imgflow" className="text-link">
-                  Follow the input to the output <Arrow />
-                </Link>
+                <div className={styles.projectLinks}>
+                  <Link href="/work/imgflow" className="text-link">
+                    Read case study <Arrow />
+                  </Link>
+                  <a
+                    className="text-link"
+                    href={imgflow.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Repository <Arrow />
+                  </a>
+                </div>
                 <span className={styles.projectStatus}>
                   Gowall lineage &amp; upstream attribution retained
                 </span>
               </div>
-              <ImageComparison />
+              <div data-reveal>
+                <ImageComparison />
+              </div>
             </article>
             <div className={styles.extraWork} id="workbench">
               <span className="mono">STILL EXPLORING</span>
@@ -276,7 +286,10 @@ export default function Home() {
                     SMALLER BUILDS &amp; UNFINISHED QUESTIONS
                   </span>
                   <h3>
-                    From the workbench <small>08</small>
+                    From the workbench{" "}
+                    <small>
+                      {String(workbench.length - 2).padStart(2, "0")}
+                    </small>
                   </h3>
                 </div>
                 <span className="disclosure-icon" aria-hidden="true">
@@ -286,11 +299,23 @@ export default function Home() {
               <div className="archive-list">
                 {workbench.slice(2).map((project) => (
                   <a
+                    className={
+                      "preview" in project ? styles.archivePreview : undefined
+                    }
                     href={`https://github.com/sam300705/${project.repo}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     key={project.name}
                   >
+                    {"preview" in project && (
+                      <Image
+                        src={`/assets/projects/${project.preview.file}`}
+                        width={960}
+                        height={600}
+                        alt={project.preview.alt}
+                        sizes="(max-width: 600px) 26vw, 208px"
+                      />
+                    )}
                     <div>
                       <h4>{project.name}</h4>
                       <span className="archive-state">{project.state}</span>
@@ -312,7 +337,7 @@ export default function Home() {
           <SectionLabel number="02" aside="A PRACTICE, NOT A PERFECT FORMULA">
             HOW I BUILD
           </SectionLabel>
-          <div className={styles.approachHeading}>
+          <div className={styles.approachHeading} data-reveal>
             <h2 id="approach-heading">
               Good questions.
               <br />
@@ -353,7 +378,7 @@ export default function Home() {
             <SectionLabel number="03" aside="THE PERSON, NOT JUST THE STACK">
               A LITTLE CONTEXT
             </SectionLabel>
-            <div className={styles.aboutGrid}>
+            <div className={styles.aboutGrid} data-reveal>
               <div>
                 <h2 id="about-heading">
                   A builder.
@@ -494,7 +519,7 @@ export default function Home() {
             <SectionLabel number="05" aside="LOOKING FOR A GOOD NEXT CHAPTER">
               LET’S TALK
             </SectionLabel>
-            <div className={styles.contactGrid}>
+            <div className={styles.contactGrid} data-reveal>
               <div>
                 <h2 id="contact-heading">
                   Something worth

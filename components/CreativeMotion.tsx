@@ -24,19 +24,6 @@ export default function CreativeMotion() {
         if (disposed) return;
         gsap.registerPlugin(ScrollTrigger);
         const context = gsap.context(() => {
-          // Text is server-rendered and never relies on an animation to be visible.
-          gsap.fromTo(
-            "[data-hero-line]",
-            { y: 20, opacity: 0.75 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.85,
-              stagger: 0.12,
-              ease: "power3.out",
-              clearProps: "all",
-            },
-          );
           document
             .querySelectorAll<HTMLElement>("[data-count]")
             .forEach((el) => {
@@ -78,7 +65,7 @@ export default function CreativeMotion() {
           if (disposed) return;
           const lenis = new Lenis({
             autoRaf: false,
-            lerp: 0.13,
+            lerp: 0.15,
             smoothWheel: true,
             syncTouch: false,
             anchors: false,

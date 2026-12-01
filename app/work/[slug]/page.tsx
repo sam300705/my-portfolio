@@ -126,6 +126,25 @@ export default async function CaseStudy({ params }: Props) {
             </>
           )}
         </div>
+        {slug === "imgflow" && (
+          <figure className={styles.repositoryExample} data-reveal>
+            <Image
+              src="/assets/projects/imgflow-everforest.webp"
+              width={1487}
+              height={813}
+              alt="Two example images before and after Gowall’s Everforest palette conversion"
+              sizes="(max-width: 800px) 90vw, 1100px"
+            />
+            <figcaption>
+              Everforest palette examples from the{" "}
+              <a href={sourceUrl(project, "assets/everforest.png")}>
+                repository image <Arrow />
+              </a>
+              . Source artwork is reproduced from the repository’s Gowall
+              documentation.
+            </figcaption>
+          </figure>
+        )}
         <div className={styles.story}>
           <aside>
             <span className="mono">INSIDE THE BUILD</span>

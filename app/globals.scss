@@ -1,15 +1,15 @@
 :root {
-  --bg: #141a17;
-  --surface: #1b241f;
-  --text: #f1f2eb;
-  --muted: #aab5aa;
-  --sage: #c4d9bd;
-  --mint: #dcead5;
-  --line: #354337;
-  --paper: #f1f1e9;
-  --ink: #263228;
-  --paper-muted: #5a6557;
-  --paper-line: #cdd2c5;
+  --bg: #101b17;
+  --surface: #172821;
+  --text: #f3f5ed;
+  --muted: #b3c2b8;
+  --sage: #c1edab;
+  --mint: #ddf2d3;
+  --line: #334a3f;
+  --paper: #f4f4eb;
+  --ink: #1d3227;
+  --paper-muted: #526457;
+  --paper-line: #cbd6c9;
   --header: 88px;
   --gutter: 64px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -163,9 +163,9 @@ a > svg {
   background: var(--sage);
   color: #253226;
   border: 1px solid transparent;
-  border-radius: 3px;
+  border-radius: 8px;
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 700;
   transition:
     background 0.2s,
     transform 0.25s var(--ease);
@@ -259,8 +259,9 @@ a > svg {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--bg);
-  border-bottom: 1px solid #c2d9b519;
+  background: #101b17f5;
+  border-bottom: 1px solid #c2d9b533;
+  backdrop-filter: blur(14px);
 }
 .nav {
   height: var(--header);

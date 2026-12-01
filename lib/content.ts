@@ -35,9 +35,9 @@ export const projects: readonly CaseStudy[] = [
     slug: "agentshield",
     name: "AgentShield",
     category: "Security & developer tooling",
-    title: "Fast agents. Considered decisions.",
+    title: "Review AI-agent changes against policy.",
     summary:
-      "A policy-as-code control plane for inspecting risky AI-agent changes before they reach production.",
+      "A security review demo that scans repository changes and shows how versioned rules lead to approvals, warnings, or blocks.",
     repo: "https://github.com/sam300705/Agentshield",
     status: "Public control-plane demo",
     revision: "c761df8e74fc42a53121a68050180b69e01e2acc",
@@ -83,9 +83,9 @@ export const projects: readonly CaseStudy[] = [
     slug: "secondyouth",
     name: "SecondYouth",
     category: "Accessible web application",
-    title: "Less friction. More independence.",
+    title: "Everyday assistance that works offline.",
     summary:
-      "An offline-first senior-assistance demo bringing daily routines, trusted contacts, and accessible controls together.",
+      "An accessible React demo for older adults to manage medicine schedules, reach trusted contacts, and store voice memories on the device.",
     repo: "https://github.com/sam300705/SecondYouth",
     status: "Offline-first product demo",
     revision: "992e3b350e68da17b8cc6ef902d79619c912fc8f",
@@ -125,9 +125,9 @@ export const projects: readonly CaseStudy[] = [
     slug: "imgflow",
     name: "ImgFlow",
     category: "Open-source CLI exploration",
-    title: "Small commands. Useful transformations.",
+    title: "Image transformations from the terminal.",
     summary:
-      "Exploring palette conversion and image-processing workflows through a Go command-line tool.",
+      "A Gowall-based Go CLI exploration covering palette conversion, image effects, and batch processing.",
     repo: "https://github.com/sam300705/imgflow",
     status: "Public repository · upstream lineage retained",
     revision: "008d54f65cdf0a8001192424efd29704830eb649",
@@ -170,7 +170,7 @@ export const workbench = [
   {
     name: "ScopeLedger",
     summary:
-      "A B2B pilot for scope changes, server-side pricing, workspace separation, and approval history.",
+      "A B2B pilot for service teams to record agreed scope, price extra work, and keep a history of client approvals.",
     stack: "React · TypeScript · Cloudflare D1",
     repo: "scopeledger",
     state: "Ongoing pilot",
@@ -185,60 +185,67 @@ export const workbench = [
   },
   {
     name: "EstateFlow",
-    summary: "A demo CRM for real-estate lead pipelines and follow-ups.",
+    summary:
+      "A demo real-estate CRM for tracking incoming leads, buyer budgets, pipeline stages, and follow-ups.",
     stack: "Next.js · PostgreSQL",
     repo: "estateflow",
     state: "MVP",
+    preview: {
+      file: "estateflow-dashboard.webp",
+      alt: "EstateFlow demo dashboard with lead totals, pipeline stages, and a follow-up list",
+    },
   },
   {
     name: "Interactive Wall Calendar",
-    summary: "A calendar-interface prototype.",
+    summary:
+      "An interactive wall calendar with month navigation, keyboard controls, and date-range selection.",
     stack: "Next.js · TypeScript",
     repo: "interactive-wall-calendar",
     state: "Prototype",
   },
   {
     name: "AdmissionOS",
-    summary: "Admissions enquiries, counselling, and fee workflows.",
+    summary:
+      "An admissions CRM demo that tracks enquiries, counselling progress, course interest, fees, and follow-ups.",
     stack: "Next.js · PostgreSQL",
     repo: "admissionos",
     state: "MVP",
+    preview: {
+      file: "admissionos-dashboard.webp",
+      alt: "AdmissionOS demo dashboard with enquiry totals and a student follow-up table",
+    },
   },
   {
     name: "MRO Equipment Health Monitor",
-    summary: "An equipment maintenance and reliability experiment.",
-    stack: "ML · Reliability",
+    summary:
+      "A Windows Forms app for charting equipment temperature, flagging threshold breaches, and exporting PDF reports.",
+    stack: "C# · Windows Forms · PDFsharp",
     repo: "mro-equipment-health-monitor",
     state: "Experiment",
   },
   {
     name: "NewsOS",
     summary:
-      "The default branch is initialized; application work is documented as awaiting review on feat/phases-1-16.",
-    stack: "Web · Product",
-    repo: "newsos",
+      "An editorial workflow for grouping reporting into stories, tracking evidence behind claims, and reviewing drafts before publication.",
+    stack: "Next.js · TypeScript · Supabase",
+    repo: "newsos/tree/feat/phases-1-16",
     state: "In development",
   },
   {
     name: "Predictive RUL Estimation",
-    summary: "A remaining-useful-life research experiment.",
+    summary:
+      "A Jupyter notebook using NASA turbofan sensor data and random forests to estimate remaining engine life.",
     stack: "Python · ML",
     repo: "Predictive-RUL-Estimation",
     state: "Experiment",
   },
   {
     name: "JobRadar AI",
-    summary: "Early job-discovery and career-tooling experiments.",
-    stack: "AI · Automation",
+    summary:
+      "A product specification for verifying public job listings and matching eligibility requirements to candidate evidence.",
+    stack: "Product spec · Architecture",
     repo: "JobRadar-AI",
-    state: "Early work",
-  },
-  {
-    name: "Technical Strategy Copilot",
-    summary: "An early scaffold for technical planning assistance.",
-    stack: "AI · Strategy",
-    repo: "technical-strategy-copilot",
-    state: "Scaffold",
+    state: "Design documentation",
   },
 ] as const;
 export const certificates = [
