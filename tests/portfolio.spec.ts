@@ -167,29 +167,13 @@ test("motion reduction persists and follows the system setting", async ({
     page.getByRole("button", { name: "Motion reduced" }),
   ).toHaveAttribute("aria-pressed", "true");
 });
-test("email clipboard success and rejection remain understandable", async ({
-  browser,
-}) => {
-  const context = await browser.newContext({
-    permissions: ["clipboard-read", "clipboard-write"],
-  });
-  const page = await context.newPage();
+test("public contact links do not expose an email address", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Copy email", exact: true }).click();
+  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+  await expect(page.getByText(/@gmail\\.com/i)).toHaveCount(0);
   await expect(
-    page.getByRole("button", { name: "Email copied" }),
+    page.getByRole("link", { name: /LinkedIn/ }).first(),
   ).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    "krsambhav05@gmail.com",
-  );
-  await page.evaluate(() => {
-    navigator.clipboard.writeText = () => Promise.reject(new Error("Denied"));
-  });
-  await page.getByRole("button", { name: "Email copied" }).click();
-  await expect(
-    page.getByRole("button", { name: "Select the email address to copy" }),
-  ).toBeVisible();
-  await context.close();
 });
 test("content, links, and navigation survive without JavaScript", async ({
   browser,
