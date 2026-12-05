@@ -245,29 +245,6 @@
       });
     });
 
-  const copy = document.querySelector(".copy-email");
-  const copyStatus = document.querySelector(".copy-status");
-  let copyTimeout;
-  if (navigator.clipboard && window.isSecureContext) {
-    copy.hidden = false;
-    copy.addEventListener("click", async () => {
-      clearTimeout(copyTimeout);
-      try {
-        await navigator.clipboard.writeText("krsambhav05@gmail.com");
-        copy.querySelector("span").textContent = "Email copied";
-        copyStatus.textContent = "Email address copied to clipboard.";
-      } catch {
-        copy.querySelector("span").textContent =
-          "Select the email above to copy";
-        copyStatus.textContent =
-          "Clipboard access unavailable. Select the email address above to copy it.";
-      }
-      copyTimeout = setTimeout(() => {
-        copy.querySelector("span").textContent = "Copy email";
-        copyStatus.textContent = "";
-      }, 4000);
-    });
-  }
   document.querySelector("[data-year]").textContent = new Date().getFullYear();
 
   if ("IntersectionObserver" in window) {
