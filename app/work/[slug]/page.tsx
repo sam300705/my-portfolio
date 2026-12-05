@@ -238,8 +238,8 @@ export default async function CaseStudy({ params }: Props) {
         </Link>
         <footer className={styles.footer}>
           <Link href="/">Kumar Sambhav</Link>
-          <a href={`mailto:${identity.email}`}>
-            Have a question? Email me <Arrow />
+          <a href={identity.linkedin} target="_blank" rel="noopener noreferrer">
+            Connect on LinkedIn <Arrow />
           </a>
         </footer>
       </div>
