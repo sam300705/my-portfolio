@@ -1,7 +1,6 @@
 export const identity = {
   name: "Kumar Sambhav",
   familiarName: "Sambhav",
-  email: "krsambhav05@gmail.com",
   location: "Greater Noida, India",
   github: "https://github.com/sam300705",
   linkedin: "https://www.linkedin.com/in/kumar-sambhav1/",
