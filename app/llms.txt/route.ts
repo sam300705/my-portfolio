@@ -11,7 +11,6 @@ export function GET() {
     `- Education: ${identity.education}, ${identity.school}, Greater Noida; affiliated with ${identity.affiliation}; expected graduation ${identity.graduation}.`,
     "- Current direction: JavaScript, TypeScript, React and web development. Node.js, APIs, application architecture and security-conscious engineering are current learning interests, not claims of senior expertise.",
     `- Location: ${identity.location}`,
-    `- Email: ${identity.email}`,
     `- GitHub: ${identity.github}`,
     `- LinkedIn: ${identity.linkedin}`,
     `- Original résumé: ${base}${identity.resume}`,
