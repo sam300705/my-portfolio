@@ -187,19 +187,15 @@ def run(base):
             assert page.url.endswith('#about')
             print('PASS: scroll progress, height changes, reduced motion, and anchor offset (' + ('cached fallback' if force_fallback else 'native timeline; no JS scroll listener') + ')')
             page.close()
-        # Clipboard success and permission-denied behavior.
-        context = browser.new_context(permissions=['clipboard-read', 'clipboard-write'])
+        # Public contact details must not expose a personal email address.
+        context = browser.new_context()
         page = context.new_page()
         page.goto(base, wait_until='networkidle')
-        page.get_by_role('button', name='Copy email address').click()
-        page.get_by_text('Email copied', exact=True).wait_for()
-        assert page.evaluate('navigator.clipboard.readText()') == 'krsambhav05@gmail.com'
-        page.evaluate("() => { navigator.clipboard.writeText = () => Promise.reject(new Error('Denied')); }")
-        page.get_by_role('button', name='Copy email address').click()
-        page.get_by_text('Select the email above to copy', exact=True).wait_for()
+        assert page.locator('a[href^="mailto:"]').count() == 0
+        assert 'gmail.com' not in page.content().lower()
         page.evaluate('window.scrollTo({top: document.documentElement.scrollHeight, behavior: "instant"})')
         page.wait_for_function('getComputedStyle(document.querySelector(".reading-progress")).transform === "matrix(1, 0, 0, 1, 0, 0)"')
-        print('PASS: clipboard success/fallback and reading progress reaches page end')
+        print('PASS: no public email address and reading progress reaches page end')
         context.close()
         page = browser.new_page(reduced_motion='reduce')
         page.goto(base, wait_until='networkidle')
