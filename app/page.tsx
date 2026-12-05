@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Arrow, Brand } from "@/components/Icon";
 import Architecture from "@/components/Architecture";
 import ImageComparison from "@/components/ImageComparison";
-import CopyEmail from "@/components/Contact";
 import HeroCanvas from "@/components/HeroCanvas";
 import PortfolioNumbers from "@/components/PortfolioNumbers";
 import {
@@ -506,11 +505,6 @@ export default function Home() {
                   opportunities to learn by contributing. If there’s a useful
                   problem to work on, I’d like to hear about it.
                 </p>
-                <a className={styles.email} href={`mailto:${identity.email}`}>
-                  {identity.email}
-                  <Arrow />
-                </a>
-                <CopyEmail />
               </div>
               <div className={styles.socials}>
                 <span className="mono">ELSEWHERE</span>
